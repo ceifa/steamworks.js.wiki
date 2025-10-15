@@ -7,6 +7,7 @@ This wiki contains everything you need to understand, set up, and use **steamwor
 ## Contents
 - [Getting Started](./Getting-Started) – how to install, initialize, and link your Steam app  
 - [API Reference](./API-Reference) – detailed documentation of all available methods
+- [Common Issues](./Common-Issues) - some common issues people run into
 
 ---
 
