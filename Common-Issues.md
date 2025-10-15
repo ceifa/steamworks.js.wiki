@@ -10,9 +10,3 @@ Make sure the Steam client is running before you start your application.
 
 ### Module not found
 Run `npm install steamworks.js` to ensure the package is installed.
-
-## Next Steps
-
-- Check the [API Reference](./API-Reference) for detailed documentation
-- Review [Examples](./Examples) for code samples
-- See [Troubleshooting](./Troubleshooting) if you encounter issues
