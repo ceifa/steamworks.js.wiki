@@ -4,7 +4,7 @@ This guide walks you through setting up `steamworks.js` in your project.
 
 ---
 
-## Prerequisites
+## 1. Prerequisites
 
 * Node.js
 * Steam must be installed and running
@@ -13,7 +13,7 @@ This guide walks you through setting up `steamworks.js` in your project.
 
 ---
 
-## Installation
+## 2. Installation
 
 ```bash
 npm install steamworks.js
@@ -21,27 +21,26 @@ npm install steamworks.js
 
 ---
 
-## Initialization Examples
+## 3. Initialization
+
+Below are quick examples for different environments.
 
 ### Node.js
 
 ```js
 const steamworks = require('steamworks.js');
-
-const client = steamworks.init(480); // or omit ID if you have steam_appid.txt
+const client = steamworks.init(480);
 console.log('Player name:', client.localplayer.getName());
 ```
 
-### Electron (main process)
+### Electron (Main Process)
 
 ```js
 const { app, BrowserWindow } = require('electron');
 const steamworks = require('steamworks.js');
 
-let client;
-
 app.whenReady().then(() => {
-  client = steamworks.init(480);
+  const client = steamworks.init(480);
 
   const mainWindow = new BrowserWindow({
     width: 1280,
@@ -49,18 +48,13 @@ app.whenReady().then(() => {
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
-    }
+    },
   });
 
   mainWindow.loadFile('index.html');
-
-  // Enable Steam Overlay (if supported)
   steamworks.electronEnableSteamOverlay();
 });
 ```
-
-> **Note:** `steamworks.js` is a native module — it can’t be used directly in the renderer (web) process without enabling `nodeIntegration` and disabling `contextIsolation`.
-> Overlay support may vary depending on your environment.
 
 ### TypeScript
 
@@ -68,37 +62,33 @@ app.whenReady().then(() => {
 import steamworks from "steamworks.js";
 
 const client = steamworks.init(480);
-const name: string = client.localplayer.getName();
-console.log(`Welcome, ${name}`);
+console.log(`Welcome, ${client.localplayer.getName()}`);
 ```
 
 ---
 
-## Development Setup
+## 4. Development Setup
 
 ### steam_appid.txt
 
-Create a file named `steam_appid.txt` in your project root with:
+Create a file named `steam_appid.txt` in your project root:
 
 ```
 480
 ```
 
-This file tells Steam which App ID to use during development. (Use `480` for testing.)
-Add `steam_appid.txt` to `.gitignore` to avoid committing it.
+Add it to `.gitignore` to keep it out of version control.
 
 ---
 
-## Simple Verification
+## 5. Verification
 
 ```js
 const steamworks = require('steamworks.js');
 
 const client = steamworks.init(480);
-console.log('Steam inited ✓');
+console.log('Steam initialized ✓');
 console.log('Player:', client.localplayer.getName());
-console.log('Steam ID:', client.localplayer.getSteamId().steamId64);
-console.log('Level:', client.localplayer.getLevel());
 ```
 
 If valid info prints out, your setup is working correctly.
